@@ -11,6 +11,7 @@
         <item algoitem="moyenne EST_DU_TYPE NOMBRE" code="1#NOMBRE#moyenne"/>
         <item algoitem="mini EST_DU_TYPE NOMBRE" code="1#NOMBRE#mini"/>
         <item algoitem="maxi EST_DU_TYPE NOMBRE" code="1#NOMBRE#maxi"/>
+        <item algoitem="admis EST_DU_TYPE NOMBRE" code="1#NOMBRE#admis"/>
     </item>
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
         <item algoitem="AFFICHER &quot;Combien de notes ?&quot;" code="4#Combien de notes ?#1"/>
@@ -50,6 +51,43 @@
         <item algoitem="AFFICHER mini" code="3#mini#1#pasliste"/>
         <item algoitem="AFFICHER &quot;Note maximale : &quot;" code="4#Note maximale : #0"/>
         <item algoitem="AFFICHER maxi" code="3#maxi#1#pasliste"/>
+        <item algoitem="admis PREND_LA_VALEUR 0" code="5#admis#0#pasliste"/>
+        <item algoitem="POUR i ALLANT_DE 1 A n" code="12#i#1#n">
+            <item algoitem="DEBUT_POUR" code="13#debutpour"/>
+            <item algoitem="SI (notes[i]&gt;=10) ALORS" code="6#notes[i]&gt;=10">
+                <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                <item algoitem="admis PREND_LA_VALEUR admis+1" code="5#admis#admis+1#pasliste"/>
+                <item algoitem="FIN_SI" code="8#finsi"/>
+            </item>
+            <item algoitem="FIN_POUR" code="14#finpour"/>
+        </item>
+        <item algoitem="AFFICHER &quot;Nombre de notes &gt;= 10 : &quot;" code="4#Nombre de notes &gt;= 10 : #0"/>
+        <item algoitem="AFFICHER admis" code="3#admis#1#pasliste"/>
+        <item algoitem="SI (moyenne&lt;10) ALORS" code="6#moyenne&lt;10">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Resultat : non valide&quot;" code="4#Resultat : non valide#1"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+        </item>
+        <item algoitem="SI (moyenne&gt;=10 ET moyenne&lt;12) ALORS" code="6#moyenne&gt;=10 ET moyenne&lt;12">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Resultat : valide&quot;" code="4#Resultat : valide#1"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+        </item>
+        <item algoitem="SI (moyenne&gt;=12 ET moyenne&lt;14) ALORS" code="6#moyenne&gt;=12 ET moyenne&lt;14">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Mention : assez bien&quot;" code="4#Mention : assez bien#1"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+        </item>
+        <item algoitem="SI (moyenne&gt;=14 ET moyenne&lt;16) ALORS" code="6#moyenne&gt;=14 ET moyenne&lt;16">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Mention : bien&quot;" code="4#Mention : bien#1"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+        </item>
+        <item algoitem="SI (moyenne&gt;=16) ALORS" code="6#moyenne&gt;=16">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Mention : tres bien&quot;" code="4#Mention : tres bien#1"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+        </item>
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo"/>
 </Algo>
