@@ -12,14 +12,28 @@
         <item algoitem="mini EST_DU_TYPE NOMBRE" code="1#NOMBRE#mini"/>
         <item algoitem="maxi EST_DU_TYPE NOMBRE" code="1#NOMBRE#maxi"/>
         <item algoitem="admis EST_DU_TYPE NOMBRE" code="1#NOMBRE#admis"/>
+        <item algoitem="note EST_DU_TYPE NOMBRE" code="1#NOMBRE#note"/>
     </item>
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
         <item algoitem="AFFICHER &quot;Combien de notes ?&quot;" code="4#Combien de notes ?#1"/>
         <item algoitem="LIRE n" code="2#n#pasliste"/>
+        <item algoitem="TANT_QUE (n&lt;1) FAIRE" code="15#n&lt;1">
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+            <item algoitem="AFFICHER &quot;Il faut au moins 1 note. Recommencez :&quot;" code="4#Il faut au moins 1 note. Recommencez :#1"/>
+            <item algoitem="LIRE n" code="2#n#pasliste"/>
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+        </item>
         <item algoitem="POUR i ALLANT_DE 1 A n" code="12#i#1#n">
             <item algoitem="DEBUT_POUR" code="13#debutpour"/>
-            <item algoitem="AFFICHER &quot;Saisissez une note&quot;" code="4#Saisissez une note#1"/>
-            <item algoitem="LIRE notes[i]" code="2#notes#i"/>
+            <item algoitem="AFFICHER &quot;Saisissez une note entre 0 et 20&quot;" code="4#Saisissez une note entre 0 et 20#1"/>
+            <item algoitem="LIRE note" code="2#note#pasliste"/>
+            <item algoitem="TANT_QUE (note&lt;0 OU note&gt;20) FAIRE" code="15#note&lt;0 OU note&gt;20">
+                <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+                <item algoitem="AFFICHER &quot;Note invalide, recommencez :&quot;" code="4#Note invalide, recommencez :#1"/>
+                <item algoitem="LIRE note" code="2#note#pasliste"/>
+                <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+            </item>
+            <item algoitem="notes[i] PREND_LA_VALEUR note" code="5#notes#note#i"/>
             <item algoitem="FIN_POUR" code="14#finpour"/>
         </item>
         <item algoitem="somme PREND_LA_VALEUR 0" code="5#somme#0#pasliste"/>
